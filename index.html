@@ -20,14 +20,10 @@
   --warning:   #F59E0B;
   --accent:    #3B82F6;
 
-  /* ظلال Neumorphism */
   --nm-light:  #FFFFFF;
   --nm-dark:   #C8D0DC;
-
-  /* ظلال Neobrutalism */
   --nb-shadow: 4px 4px 0 #1E3A5F;
 
-  /* Glassmorphism */
   --glass-bg:  rgba(255,255,255,0.55);
   --glass-brd: rgba(255,255,255,0.75);
   --glass-blur: 14px;
@@ -47,7 +43,6 @@
 
   --nm-light:  #243447;
   --nm-dark:   #0A1120;
-
   --nb-shadow: 4px 4px 0 #E2E8F0;
 
   --glass-bg:  rgba(30,41,59,0.55);
@@ -55,7 +50,7 @@
 }
 
 /* ==========================================================================
-   2. إعادة ضبط + أساسيات Minimalist
+   2. أساسيات Minimalist
    ========================================================================== */
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -67,14 +62,10 @@ body {
   transition: background .25s, color .25s;
   line-height: 1.5;
 }
-
-button, input, select {
-  font: inherit;
-  color: inherit;
-}
+button, input, select { font: inherit; color: inherit; }
 
 /* ==========================================================================
-   3. الترويسة — Flat + Minimalist
+   3. الترويسة
    ========================================================================== */
 .app-header {
   position: sticky; top: 0; z-index: 20;
@@ -90,7 +81,6 @@ button, input, select {
 .app-header .status-line {
   font-size: 12px; color: var(--text-dim);
 }
-
 .theme-toggle {
   width: 38px; height: 38px; padding: 0;
   border-radius: 50%;
@@ -130,7 +120,6 @@ button, input, select {
   padding: var(--gap);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  /* fallback مسطح لو المتصفح مش داعم */
   .glass { background: var(--surface); }
 }
 
@@ -149,24 +138,20 @@ button, input, select {
   object-fit: cover;
   background: #000;
   display: block;
-  /* عكس مرآة للكاميرا الأمامية */
   transform: scaleX(-1);
 }
 .camera-wrap video.rear { transform: none; }
 
-/* تعتيم خارج منطقة الوجه (Focus mask) */
 .face-mask {
   position: absolute; inset: 0;
   pointer-events: none;
   background: rgba(0,0,0,0.35);
-  /* فتحة في المنتصف عبر mask */
   -webkit-mask: radial-gradient(ellipse 34% 44% at 50% 50%, transparent 98%, black 100%);
           mask: radial-gradient(ellipse 34% 44% at 50% 50%, transparent 98%, black 100%);
   transition: opacity .2s;
 }
 .face-mask.off { opacity: 0; }
 
-/* إطار الوجه — 4 زوايا SVG */
 .face-frame {
   position: absolute;
   left: 50%; top: 50%;
@@ -200,7 +185,6 @@ button, input, select {
   border-bottom-right-radius: 12px;
 }
 
-/* مؤشر التقدم الدائري حول الإطار */
 .progress-ring {
   position: absolute; inset: -18px;
   pointer-events: none;
@@ -213,7 +197,6 @@ button, input, select {
 .progress-ring .bg { stroke: var(--border); opacity: .35; }
 .progress-ring .fg { stroke: var(--accent); stroke-linecap: round; }
 
-/* حالات الإطار */
 .face-frame[data-state="no-face"] { color: var(--text-dim); }
 .face-frame[data-state="bad"]     { color: var(--warning); }
 .face-frame[data-state="ok"]      { color: var(--accent); }
@@ -254,12 +237,11 @@ button, input, select {
 .status-bar[data-kind="info"] .dot { background: var(--accent); }
 
 /* ==========================================================================
-   8. الأزرار — Neobrutalism للأساسي، Neumorphism للثانوي
+   8. الأزرار — Neobrutalism + Neumorphism
    ========================================================================== */
 .btn-row {
   display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
 }
-
 .btn {
   border: 2px solid var(--text);
   background: var(--accent);
@@ -285,7 +267,6 @@ button, input, select {
 .btn.ghost:hover { background: var(--bg); }
 .btn.danger { background: var(--danger); }
 
-/* زر ناعم بنمط Neumorphism */
 .btn.soft {
   border: 0;
   background: var(--bg);
@@ -298,7 +279,7 @@ button, input, select {
 }
 
 /* ==========================================================================
-   9. القوائم والشارات — Flat + Minimalist
+   9. القوائم والشارات
    ========================================================================== */
 .panel-title {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -310,7 +291,6 @@ button, input, select {
   background: var(--accent); color: #fff;
   padding: 2px 9px; border-radius: 99px;
 }
-
 .list { list-style: none; padding: 0; margin: 0; }
 .list li {
   display: flex; justify-content: space-between; align-items: center;
@@ -332,7 +312,7 @@ button, input, select {
 .badge.no  { color: var(--warning); }
 
 /* ==========================================================================
-   10. الحوار المنبثق — Glassmorphism + Neobrutalism في الزر
+   10. الحوار المنبثق
    ========================================================================== */
 dialog.modal {
   border: 1px solid var(--glass-brd);
@@ -349,10 +329,8 @@ dialog.modal::backdrop {
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
 }
-dialog.modal h2 {
-  margin: 0 0 6px; font-size: 17px;
-}
-dialog.modal p { margin: 0 0 14px; font-size: 13px; color: var(--text-dim); }
+dialog.modal h2 { margin: 0 0 6px; font-size: 17px; }
+dialog.modal p  { margin: 0 0 14px; font-size: 13px; color: var(--text-dim); }
 
 .field { margin-bottom: 12px; }
 .field label { display: block; font-size: 13px; margin-bottom: 6px; font-weight: 600; }
@@ -364,12 +342,10 @@ dialog.modal p { margin: 0 0 14px; font-size: 13px; color: var(--text-dim); }
   background: var(--surface);
   transition: border-color .15s;
 }
-.field input:focus, .field select:focus {
-  outline: 0; border-color: var(--accent);
-}
+.field input:focus, .field select:focus { outline: 0; border-color: var(--accent); }
 
 /* ==========================================================================
-   11. عناصر تشخيص
+   11. تشخيص + مساعد
    ========================================================================== */
 .diag {
   font-size: 11px; color: var(--text-dim);
@@ -377,15 +353,16 @@ dialog.modal p { margin: 0 0 14px; font-size: 13px; color: var(--text-dim); }
   margin-top: 8px;
   font-family: ui-monospace, monospace;
   white-space: pre-wrap; word-break: break-word;
+  min-height: 14px;
 }
-.helper-text { font-size: 12px; color: var(--text-dim); margin-top: 8px; }
+.helper-text { font-size: 12px; color: var(--text-dim); margin-top: 8px; line-height: 1.6; }
 
 /* ==========================================================================
    12. مؤشر تحميل النموذج
    ========================================================================== */
 .loader {
   display: flex; align-items: center; gap: 10px;
-  font-size: 13px;
+  font-size: 13px; margin-top: 10px;
 }
 .loader .bar {
   flex: 1; height: 6px;
@@ -529,44 +506,42 @@ dialog.modal p { margin: 0 0 14px; font-size: 13px; color: var(--text-dim); }
 <script src="face-api.js"></script>
 <script>
 /* ==========================================================================
-   القسم 1: أدوات مساعدة عامة
+   القسم 1: أدوات مساعدة
    ========================================================================== */
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const nowMs = () => Date.now();
 const dayKey = (t) => new Date(t).toLocaleDateString('en-CA');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-
 const htmlEscape = (s) => String(s).replace(/[&<>"']/g, c => (
   { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
 ));
 
 /* ==========================================================================
-   القسم 2: الإعدادات المركزية
+   القسم 2: الإعدادات
    ========================================================================== */
 const CONFIG = {
-  matchThreshold: 0.45,      // أدق من 0.5 القديم
-  ambiguousGap: 0.05,        // لو الفرق بين أفضل طالبين أقل من ده → رفض
-  minFaceSize: 120,          // أقل حجم وجه مقبول (بكسل)
+  matchThreshold: 0.45,
+  ambiguousGap: 0.05,
+  minFaceSize: 120,
   minBrightness: 40,
   maxBrightness: 220,
-  livenessTimeoutMs: 8000,   // مهلة إتمام الحركات
-  votesRequired: 3,          // عدد الإطارات المتفقة
+  livenessTimeoutMs: 8000,
+  votesRequired: 3,
   maxWindow: 6,
   maxSamples: 10,
   cooldownMs: 3500
 };
 
 /* ==========================================================================
-   القسم 3: التخزين (localStorage)
+   القسم 3: التخزين
    ========================================================================== */
-const DB_KEY = 'attendance.students.v2';
+const DB_KEY  = 'attendance.students.v2';
 const LOG_KEY = 'attendance.log.v2';
 
 let students = safeParse(localStorage.getItem(DB_KEY), []);
 let attendanceLog = safeParse(localStorage.getItem(LOG_KEY), []);
 
-// ترحيل النسخة القديمة لو موجودة
 students = students.map(s => {
   if (!s.descs && s.desc) { s.descs = [s.desc]; delete s.desc; }
   if (!Array.isArray(s.descs)) s.descs = [];
@@ -587,7 +562,7 @@ function persist() {
 }
 
 /* ==========================================================================
-   القسم 4: حسابات المسافة والمطابقة
+   القسم 4: المسافة والمطابقة
    ========================================================================== */
 function euclidean(a, b) {
   let s = 0;
@@ -602,7 +577,6 @@ function averageDescriptors(list) {
   return out;
 }
 
-// ترجع أفضل طالب + المسافة + الطالب التاني (للتأكد من عدم الالتباس)
 function findBestMatch(descriptor) {
   let best = null, bestD = Infinity;
   let second = null, secondD = Infinity;
@@ -622,13 +596,13 @@ function findBestMatch(descriptor) {
 }
 
 /* ==========================================================================
-   القسم 5: فحص جودة الوجه
+   القسم 5: جودة الوجه
    ========================================================================== */
-function computeBrightness(video) {
+function computeBrightness(videoEl) {
   const canvas = document.createElement('canvas');
   canvas.width = 40; canvas.height = 30;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(video, 0, 0, 40, 30);
+  ctx.drawImage(videoEl, 0, 0, 40, 30);
   const data = ctx.getImageData(0, 0, 40, 30).data;
   let sum = 0;
   for (let i = 0; i < data.length; i += 4) {
@@ -646,10 +620,8 @@ function faceQuality(faceBox, brightness) {
 }
 
 /* ==========================================================================
-   القسم 6: كشف الحياة (Liveness) — ثلاث طبقات
+   القسم 6: كشف الحياة (Liveness)
    ========================================================================== */
-
-// 6.1 EAR — نسبة فتح العين
 const RIGHT_EYE_IDX = [36, 37, 38, 39, 40, 41];
 const LEFT_EYE_IDX  = [42, 43, 44, 45, 46, 47];
 
@@ -661,7 +633,6 @@ function eyeAspectRatio(positions, idx) {
   return (v1 + v2) / (2 * h);
 }
 
-// 6.2 Yaw — دوران الرأس (نسبة انحراف الأنف عن منتصف العينين)
 function headYaw(positions) {
   const nose = positions[30];
   const leftEye = positions[36];
@@ -671,17 +642,16 @@ function headYaw(positions) {
   return (nose.x - cx) / span;
 }
 
-// 6.3 Textural variance — تباين السطوع داخل منطقة الوجه
-function faceTextureVariance(video, box) {
+function faceTextureVariance(videoEl, box) {
   const canvas = document.createElement('canvas');
   const w = 60, h = 60;
   canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const sx = Math.max(0, box.x), sy = Math.max(0, box.y);
-  const sw = Math.min(video.videoWidth - sx, box.width);
-  const sh = Math.min(video.videoHeight - sy, box.height);
+  const sw = Math.min(videoEl.videoWidth - sx, box.width);
+  const sh = Math.min(videoEl.videoHeight - sy, box.height);
   if (sw <= 0 || sh <= 0) return 0;
-  ctx.drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
+  ctx.drawImage(videoEl, sx, sy, sw, sh, 0, 0, w, h);
   const data = ctx.getImageData(0, 0, w, h).data;
   const vals = [];
   for (let i = 0; i < data.length; i += 4) {
@@ -692,11 +662,8 @@ function faceTextureVariance(video, box) {
   return Math.sqrt(variance);
 }
 
-// 6.4 مدير الجلسة
 class LivenessSession {
-  constructor() {
-    this.reset();
-  }
+  constructor() { this.reset(); }
   reset() {
     this.startedAt = nowMs();
     this.blinkSeen = false;
@@ -706,15 +673,14 @@ class LivenessSession {
     this.textureScore = 0;
     this.finished = false;
   }
-  update(landmarks, video, box) {
+  update(landmarks, videoEl, box) {
     if (this.finished) return this.result();
-
     const pts = landmarks.positions;
 
-    // (أ) كشف الرمش
     const earR = eyeAspectRatio(pts, RIGHT_EYE_IDX);
     const earL = eyeAspectRatio(pts, LEFT_EYE_IDX);
     const ear = (earR + earL) / 2;
+
     if (ear < 0.17) {
       this.eyeClosedFrames++;
     } else {
@@ -722,22 +688,16 @@ class LivenessSession {
       this.eyeClosedFrames = 0;
     }
 
-    // (ب) حركة الرأس
     const yaw = headYaw(pts);
     if (this.yawBaseline === null) this.yawBaseline = yaw;
     if (Math.abs(yaw - this.yawBaseline) > 0.08) this.headMoved = true;
 
-    // (ج) تباين السطح (مرة واحدة)
     if (this.textureScore === 0) {
-      this.textureScore = faceTextureVariance(video, box);
+      this.textureScore = faceTextureVariance(videoEl, box);
     }
 
-    const elapsed = nowMs() - this.startedAt;
-    const textureOK = this.textureScore > 12; // عتبة تجريبية
-    const allDone = this.blinkSeen && this.headMoved && textureOK;
-
-    if (allDone) this.finished = true;
-
+    const textureOK = this.textureScore > 12;
+    if (this.blinkSeen && this.headMoved && textureOK) this.finished = true;
     return this.result();
   }
   result() {
@@ -754,8 +714,8 @@ class LivenessSession {
   }
   progress() {
     let p = 0;
-    if (this.blinkSeen)  p += 0.4;
-    if (this.headMoved)  p += 0.35;
+    if (this.blinkSeen) p += 0.4;
+    if (this.headMoved) p += 0.35;
     if (this.textureScore > 12) p += 0.25;
     return clamp(p, 0, 1);
   }
@@ -781,16 +741,13 @@ function setStatus(text, kind = 'info') {
   statusText.textContent = text;
   statusBar.dataset.kind = kind;
 }
-
 function setFrameState(state, pulse = false) {
   faceFrame.dataset.state = state;
   faceFrame.classList.toggle('pulse', pulse);
 }
-
 function setProgress(p) {
   progressFg.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - p));
 }
-
 function updateDiag(extra = '') {
   const t = stream && stream.getVideoTracks()[0];
   const parts = [
@@ -833,7 +790,7 @@ async function loadModels() {
 }
 
 /* ==========================================================================
-   القسم 9: الكاميرا
+   القسم 9: الكاميرا + طلب الإذن عند الضغط
    ========================================================================== */
 let stream = null;
 let facingMode = 'user';
@@ -867,7 +824,8 @@ async function waitForVideo(ms = 3500) {
 
 async function startCamera() {
   wantCamera = true;
-  setStatus('جاري فتح الكاميرا...', 'info');
+  startBtn.disabled = true;
+  setStatus('جاري طلب إذن الكاميرا من المتصفح...', 'info');
 
   const attempts = [
     { facingMode: { ideal: facingMode }, width: { ideal: 640 }, height: { ideal: 480 } },
@@ -876,14 +834,28 @@ async function startCamera() {
   ];
 
   let ok = false;
+  let lastError = null;
+
   for (const c of attempts) {
-    ok = await openCameraStream(c);
-    if (ok && await waitForVideo()) break;
-    ok = false;
+    try {
+      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+      stream = await navigator.mediaDevices.getUserMedia(c);
+      video.srcObject = stream;
+      video.classList.toggle('rear', facingMode === 'environment');
+      await video.play();
+      ok = await waitForVideo();
+      if (ok) break;
+    } catch (e) {
+      lastError = e;
+      // لو المستخدم رفض الإذن، مفيش فايدة من المحاولات التانية
+      if (e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError') break;
+    }
   }
 
+  startBtn.disabled = false;
+
   if (!ok) {
-    setStatus('تعذّر فتح الكاميرا. تأكد من عدم استخدامها في تبويب آخر.', 'fail');
+    handleCameraError(lastError);
     return;
   }
 
@@ -892,6 +864,30 @@ async function startCamera() {
   manualRegBtn.disabled = false;
   setStatus('قف أمام الكاميرا داخل الإطار', 'info');
   loop();
+}
+
+function handleCameraError(err) {
+  wantCamera = false;
+  const name = err && err.name ? err.name : '';
+
+  if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+    setStatus('تم رفض إذن الكاميرا. افتح إعدادات الموقع في المتصفح واسمح بالكاميرا ثم أعد المحاولة.', 'fail');
+    diagEl.textContent =
+      'الإذن مرفوض. اضغط على أيقونة القفل/المعلومات بجانب عنوان الصفحة، فعّل "الكاميرا"، ثم أعد تحميل الصفحة.';
+  } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+    setStatus('لا توجد كاميرا متصلة بالجهاز. وصّل كاميرا ثم أعد المحاولة.', 'fail');
+  } else if (name === 'NotReadableError' || name === 'TrackStartError') {
+    setStatus('الكاميرا مستخدمة في تطبيق آخر. اقفل التطبيقات الأخرى ثم أعد المحاولة.', 'fail');
+  } else if (name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError') {
+    setStatus('إعدادات الكاميرا غير مدعومة. جرّب قلب الكاميرا أو تغيير الجهاز.', 'fail');
+  } else if (name === 'SecurityError') {
+    setStatus('المتصفح يمنع الكاميرا في هذا السياق. لازم تفتح الصفحة عبر HTTPS أو localhost.', 'fail');
+  } else {
+    setStatus('تعذّر فتح الكاميرا. تأكد من عدم استخدامها في تبويب آخر ثم أعد المحاولة.', 'fail');
+    if (err) diagEl.textContent = 'خطأ: ' + (err.message || name);
+  }
+
+  startBtn.textContent = 'إعادة المحاولة';
 }
 
 function stopCamera() {
@@ -962,7 +958,6 @@ async function loop() {
       continue;
     }
 
-    // لا وجه
     if (!result) {
       setFrameState('no-face');
       setProgress(0);
@@ -983,7 +978,6 @@ async function loop() {
       continue;
     }
 
-    // تحديث liveness
     const live = liveness.update(result.landmarks, video, box);
     setProgress(live.progress);
 
@@ -998,21 +992,19 @@ async function loop() {
     if (!live.finished) {
       setFrameState('ok');
       const missing = [];
-      if (!live.blinkSeen)  missing.push('ارمش');
-      if (!live.headMoved)  missing.push('حرّك رأسك');
+      if (!live.blinkSeen) missing.push('ارمش');
+      if (!live.headMoved) missing.push('حرّك رأسك');
       setStatus('تحقق من الحياة: ' + missing.join(' + '), 'info');
       voteWindow = [];
       continue;
     }
 
-    // liveness مكتمل → مطابقة
     setFrameState('live');
     setStatus('جاري المطابقة...', 'info');
 
     const descriptor = Array.from(result.descriptor);
     const match = findBestMatch(descriptor);
 
-    // فحص الالتباس
     if (match.student && match.distance < CONFIG.matchThreshold) {
       if (match.runnerUp && (match.runnerUpDistance - match.distance) < CONFIG.ambiguousGap) {
         setFrameState('fail', true);
@@ -1033,7 +1025,6 @@ async function loop() {
       .filter(v => nowMs() - v.t < 6000)
       .slice(-CONFIG.maxWindow);
 
-    // تصويت
     const votes = {};
     for (const v of voteWindow) if (v.id) votes[v.id] = (votes[v.id] || 0) + 1;
     const top = Object.entries(votes).sort((a, b) => b[1] - a[1])[0];
@@ -1053,7 +1044,6 @@ async function loop() {
       continue;
     }
 
-    // وجه جديد (مفيش مطابقة)
     const unmatched = voteWindow.filter(v => !v.id);
     if (!top && unmatched.length >= CONFIG.votesRequired) {
       const avg = averageDescriptors(unmatched.map(v => v.desc));
@@ -1081,10 +1071,7 @@ function markAttendance(student) {
 
 async function handleMatchedStudent(student, descriptor, distance) {
   cooldownUntil = nowMs() + CONFIG.cooldownMs;
-
-  // تعلّم تلقائي (بحد أقصى عينتين في اليوم)
   maybeLearn(student, descriptor);
-
   const firstTime = markAttendance(student);
 
   if (!student.paid) {
@@ -1128,10 +1115,8 @@ function maybeLearn(student, descriptor) {
     student.learnN = 0;
   }
   if ((student.learnN || 0) >= 2) return;
-
   const minDist = Math.min(...student.descs.map(d => euclidean(descriptor, d)));
   if (minDist > ADD_SAMPLE_MAX || minDist < ADD_SAMPLE_MIN) return;
-
   addSample(student, descriptor);
   student.learnN = (student.learnN || 0) + 1;
 }
@@ -1139,7 +1124,6 @@ function maybeLearn(student, descriptor) {
 function addSample(student, descriptor) {
   student.descs.push(descriptor);
   if (student.descs.length > CONFIG.maxSamples) {
-    // احذف العينة الأقل تميزًا (الأقرب لعينة أخرى)، مع الاحتفاظ بالأولى
     let removeAt = -1, minPairDist = Infinity;
     for (let i = 1; i < student.descs.length; i++) {
       for (let j = 0; j < student.descs.length; j++) {
@@ -1377,7 +1361,6 @@ flipBtn.onclick = () => {
 };
 manualRegBtn.onclick = manualRegister;
 
-// تبديل المظهر
 const savedTheme = localStorage.getItem('theme.v1');
 if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
 $('themeToggle').onclick = () => {
@@ -1392,7 +1375,7 @@ $('themeToggle').onclick = () => {
 };
 
 /* ==========================================================================
-   القسم 18: معالجة الأخطاء العامة + البدء
+   القسم 18: معالجة الأخطاء + البدء
    ========================================================================== */
 window.onerror = (msg) => {
   $('appStatus').textContent = 'خطأ: ' + msg;
